@@ -40,7 +40,7 @@ every known gap is stated explicitly.
 ---
 
 <!-- NEXUS_R55_MILESTONE_BEGIN -->
-## Recovery R5.5 â€” experimental verification milestone (2026-11-29)
+## Recovery R5.5 — experimental verification milestone (2026-11-29)
 
 **From implementation to evidence. From evidence to verification.**
 

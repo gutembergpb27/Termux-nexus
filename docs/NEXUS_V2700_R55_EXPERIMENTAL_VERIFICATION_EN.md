@@ -1,4 +1,4 @@
-# Nexus V2700 â€” Recovery R5.5 Experimental Verification Milestone
+# Nexus V2700 — Recovery R5.5 Experimental Verification Milestone
 
 **Report date:** 2026-11-29
 **Classification:** experimental engineering status; documentation of operator-provided local audit transcripts
@@ -11,7 +11,7 @@ Recovery R5.5 is an isolated experimental investigation of authority fencing, pr
 
 ## Reported observations from the local audit transcripts
 
-- **Candidate identity and integrity:** the AG01-B read-only review reported historical code-manifest matches for r4â€“r9 and a match of the r10 code-at-run manifest with 118 files. This is a report of the observed local evidence, **not** a GitHub-hosted or independently reproducible public attestation.
+- **Candidate identity and integrity:** the AG01-B read-only review reported historical code-manifest matches for r4–r9 and a match of the r10 code-at-run manifest with 118 files. This is a report of the observed local evidence, **not** a GitHub-hosted or independently reproducible public attestation.
 - **Targeted validation correction:** the H2.8 material and audits describe a change to the U7a/U7b negative-control rules, removing an inappropriate permission to ignore safety invariant **I9**. Review identified changes to `g9harness/evaluate.py` and `g9harness/harness_tests.py` between r9 and r10.
 - **Experiment evidence:** targeted laboratory DEV reports for U7a/U7b and synthetic regression checks were reviewed. They do not amount to the complete G9 acceptance campaign.
 - **Normative conflict:** read-only DN01/DN02 reviews identified a conflict among **G4, U10b and I10** under the extant v5 acceptance criteria. A prospective separation of safety acceptance tests and diagnostic negative controls was proposed for human review; it **has not been approved** and does not change historical results.
