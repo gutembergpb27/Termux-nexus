@@ -41,6 +41,17 @@ e toda lacuna conhecida é declarada explicitamente.
 
 ---
 
+<!-- NEXUS_R55_MILESTONE_BEGIN -->
+## Recovery R5.5 — marco de verificação experimental (29/11/2026)
+
+**Da implementação às evidências. Das evidências à verificação.**
+
+Revisões independentes em modo somente leitura de um **laboratório Windows separado** examinaram o candidato experimental r10, a integridade de código registrada e correções específicas U7/I9 no harness de validação. As DN01/DN02 também documentaram um conflito de critérios de aceitação G4/U10b/I10 e um possível problema de precedência de veredictos que exigem investigação. São **achados experimentais locais fornecidos pelo responsável**, não novas capacidades da `main` nem uma certificação de segurança em produção.
+
+A implementação r10 e as evidências brutas **não fazem parte desta atualização pública**. Permanecem pendentes a aprovação normativa formal, G8.9, controles obrigatórios e a campanha G9 completa. Consulte o [relatório de verificação experimental](docs/NEXUS_V2700_R55_VERIFICACAO_EXPERIMENTAL_PT.md) e a [versão em inglês](docs/NEXUS_V2700_R55_EXPERIMENTAL_VERIFICATION_EN.md).
+
+---
+<!-- NEXUS_R55_MILESTONE_END -->
 ## Status em resumo
 
 Estado da `main` em `d783a86` (23/11/2026).
