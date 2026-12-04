@@ -96,11 +96,14 @@ descreve o estado atual da `main`.
 
 ### Material inicial v500/v600, superado
 
-Estes documentos são do período v500/v600. Eles contêm afirmações que as
-evidências atuais **não sustentam**, como perda zero de dados, prontidão para
-produção, percentuais de disponibilidade, valores de valuation e "consenso"
-baseado em presença. Eles foram mantidos sem alterações como registros
-históricos, e cada um traz um aviso no início.
+Estes documentos são do período v500/v600 e cada um traz um aviso no início.
+O white paper, o dashboard executivo e o pitch financeiro foram revisados em
+4 de dezembro de 2026 para corrigir afirmações que as evidências disponíveis
+**não sustentam**, como perda zero de dados, prontidão para produção,
+percentuais de disponibilidade, valores de valuation e "consenso" baseado em
+presença. As versões anteriores estão preservadas no histórico do Git. O
+protocolo de validação v500 foi mantido sem alterações como registro histórico
+e ainda contém afirmações desse tipo.
 
 [White paper](../WHITE_PAPER.md) ·
 [Dashboard executivo](../EXECUTIVE_DASHBOARD.md) ·
