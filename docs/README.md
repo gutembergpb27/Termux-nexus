@@ -96,11 +96,14 @@ describes the current state of `main`.
 
 ### Early v500/v600 material, superseded
 
-These documents date from the v500/v600 period. They contain statements that
-current evidence **does not support**, such as zero data loss, production
-readiness, availability percentages, valuation figures and "consensus" based on
-presence. They are kept unchanged as historical records and each carries a
-notice at the top.
+These documents date from the v500/v600 period and each carries a notice at
+the top. The white paper, executive dashboard and financial pitch were revised
+on 4 December 2026 to correct statements that the available evidence **does
+not support**, such as zero data loss, production readiness, availability
+percentages, valuation figures and "consensus" based on presence. Their
+previous versions are preserved in the Git history. The v500 validation
+protocol is kept unchanged as a historical record and still contains such
+statements.
 
 [White paper](../WHITE_PAPER.md) ·
 [Executive dashboard](../EXECUTIVE_DASHBOARD.md) ·
