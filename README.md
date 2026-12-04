@@ -39,6 +39,17 @@ every known gap is stated explicitly.
 
 ---
 
+<!-- NEXUS_R55_MILESTONE_BEGIN -->
+## Recovery R5.5 — experimental verification milestone (2026-11-29)
+
+**From implementation to evidence. From evidence to verification.**
+
+Independent read-only reviews of a **separate Windows laboratory** examined the experimental r10 candidate, its recorded code integrity and targeted U7/I9 validation-harness corrections. DN01/DN02 also documented a G4/U10b/I10 acceptance-criteria conflict and a possible verdict-precedence weakness that require follow-up. These are **local, operator-provided experimental findings**, not new capabilities of `main` or a production-safety certification.
+
+The r10 implementation and raw evidence are **not included in this public repository update**. Formal normative approval, G8.9, required controls and the full G9 campaign remain pending. See the [experimental verification report](docs/NEXUS_V2700_R55_EXPERIMENTAL_VERIFICATION_EN.md) and [Portuguese version](docs/NEXUS_V2700_R55_VERIFICACAO_EXPERIMENTAL_PT.md).
+
+---
+<!-- NEXUS_R55_MILESTONE_END -->
 ## Status at a glance
 
 State of `main` at `d783a86` (2026-11-23).
