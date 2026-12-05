@@ -1,0 +1,67 @@
+name: consensus-lab
+
+# Regression guard for the v2700.0.0 consensus-authorized execution path.
+# Separate from ci.yml: runs the 40 validated integration tests with the original
+# engine installed, and fails if any test fails or is skipped.
+
+on:
+  pull_request:
+    paths:
+      - "nexus/compute/**"
+      - "nexus_protocol.py"
+      - "nexus_transport.py"
+      - "validation/consensus-lab/**"
+      - "pyproject.toml"
+      - ".github/workflows/consensus-lab.yml"
+  push:
+    branches: [main]
+    paths:
+      - "nexus/compute/**"
+      - "nexus_protocol.py"
+      - "nexus_transport.py"
+      - "validation/consensus-lab/**"
+      - "pyproject.toml"
+      - ".github/workflows/consensus-lab.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  consensus-lab:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install package and pinned test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e . cryptography==51.0.0 cffi==2.1.1 pycparser==3.12 pytest==9.1.1
+
+      - name: Install original consensus engine (hash-checked)
+        run: python validation/consensus-lab/install_engine.py
+
+      - name: Run the 40 validated integration tests
+        shell: pwsh
+        run: |
+          python -m pytest -p no:cacheprovider -q -rs --junitxml=consensus-lab.xml `
+            validation/consensus-lab/tests/test_localhost_pilot.py `
+            validation/consensus-lab/tests/test_protected_execution.py `
+            validation/consensus-lab/tests/test_quorum_authority.py `
+            "validation/consensus-lab/tests/test_ed25519_integration.py::test_three_nodes_two_processes_end_to_end" `
+            "validation/consensus-lab/tests/test_ed25519_integration.py::test_stale_leader_fenced_by_newer_certificate"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          [xml]$r = Get-Content consensus-lab.xml
+          $s = $r.testsuites.testsuite
+          "tests=$($s.tests) failures=$($s.failures) errors=$($s.errors) skipped=$($s.skipped)"
+          if ([int]$s.tests -ne 40 -or [int]$s.failures -ne 0 -or [int]$s.errors -ne 0 -or [int]$s.skipped -ne 0) {
+            throw "expected 40 passed, 0 skipped"
+          }

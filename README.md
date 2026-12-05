@@ -60,7 +60,7 @@ State of `main` at `d783a86` (2026-11-23).
 | Consensus | **None.** No election term, vote, leader fencing or majority commit. |
 | Cluster mode | **Fail-closed by default** (W08-B, PR #104). Local writes require an explicit `NEXUS_CLUSTER_MODE=single`. Without a cluster mode, writes, peer sync and promotion are blocked. Distributed mode never writes, and an invalid configuration refuses to start. See the [migration guide](docs/NEXUS_V2700_W08B_CLUSTER_MODE_MIGRATION.md). |
 | CI on `main` | **1,103 passed, 1 xfailed** across three required checks ([run 45092228724](https://github.com/gutembergpb27/Termux-nexus/actions/runs/45092228724)). |
-| Releases | Latest pre-release [`v2700.0.0-rc2`](https://github.com/gutembergpb27/Termux-nexus/releases/tag/v2700.0.0-rc2). The GitHub "Latest" release is still `v2500.0.0`. Post-RC2 work (PR #101 and later) is on `main` but untagged. Published evidence supports the documented contracts and scenarios; it is not a production-readiness certification. |
+| Releases | Final reference release [`v2700.0.0`](https://github.com/gutembergpb27/Termux-nexus/releases/tag/v2700.0.0), with a **limited operational scope**: one Windows host, loopback only. It closes the V2700 line (`rc1`, `rc2`) and adds the consensus-authorized execution path; see the [release notes](RELEASE_NOTES_v2700.0.0.md). Published evidence supports the documented contracts and scenarios; it is not a production-readiness certification. |
 | Cross-device labs | Multi-WAN experiments between Windows and Android are under way. They are **experimental and outside the runtime on `main`**; see [Validation and evidence](#validation-and-evidence). |
 
 ---
@@ -449,7 +449,7 @@ Nexus Runtime Platform CLI
 | `nexus cluster` | Display the cluster summary | `http://127.0.0.1:8081/cluster` |
 
 ```powershell
-nexus version                                   # Nexus Runtime Platform v2700.0.0rc2
+nexus version                                   # Nexus Runtime Platform v2700.0.0
 nexus doctor                                    # local diagnostics
 nexus doctor --url http://127.0.0.1:8081/status # remote runtime diagnostics
 nexus doctor --json                             # JSON output (also: status, cluster, peers)
@@ -530,6 +530,7 @@ laboratories and historical records.
 | [Security Trust Boundary](docs/NEXUS_V2700_SECURITY_TRUST_BOUNDARY.md) | Security and trust boundaries |
 | [Multi-WAN 05 series](docs/NEXUS_V2700_MULTIWAN_05_SERIES_EN.md) | MW05E–MW05K-2 consolidated report |
 | [MW05K-2 physical pilot](docs/NEXUS_V2700_MULTIWAN_05K2_PHYSICAL_EN.md) | Per-request correlation of 20 rejected requests, Windows ↔ Motorola |
+| [V2700.0.0 Release Notes](RELEASE_NOTES_v2700.0.0.md) | Final reference release, limited operational scope |
 | [V2700 RC2 Release Notes](RELEASE_NOTES_v2700.0.0-rc2.md) | Release-candidate record |
 
 **External evaluation path:**

@@ -62,7 +62,7 @@ Estado da `main` em `d783a86` (23/11/2026).
 | Consenso | **Nenhum.** Não há termo de eleição, voto, fencing de líder nem commit por maioria. |
 | Modo de cluster | **Fail-closed por padrão** (W08-B, PR #104). Escritas locais exigem `NEXUS_CLUSTER_MODE=single` explícito. Sem modo de cluster, escritas, sincronização entre nós e promoção ficam bloqueadas. O modo distribuído nunca escreve, e uma configuração inválida impede a inicialização. Veja o [guia de migração](docs/NEXUS_V2700_W08B_CLUSTER_MODE_MIGRATION.md). |
 | CI na `main` | **1.103 aprovados, 1 xfailed** nos três checks obrigatórios ([execução 45092228724](https://github.com/gutembergpb27/Termux-nexus/actions/runs/45092228724)). |
-| Releases | Pré-release mais recente: [`v2700.0.0-rc2`](https://github.com/gutembergpb27/Termux-nexus/releases/tag/v2700.0.0-rc2). A release "Latest" do GitHub ainda é a `v2500.0.0`. O trabalho pós-RC2 (PR #101 em diante) está na `main`, mas sem tag. As evidências publicadas sustentam os contratos e cenários documentados; não constituem certificação de prontidão para produção. |
+| Releases | Versão final de referência [`v2700.0.0`](https://github.com/gutembergpb27/Termux-nexus/releases/tag/v2700.0.0), com **escopo operacional delimitado**: um host Windows, somente loopback. Encerra a linha V2700 (`rc1`, `rc2`) e acrescenta o caminho de execução autorizado por consenso; veja as [notas de release](RELEASE_NOTES_v2700.0.0.md). As evidências publicadas sustentam os contratos e cenários documentados; não constituem certificação de prontidão para produção. |
 | Laboratórios entre dispositivos | Experimentos Multi-WAN entre Windows e Android estão em andamento. São **experimentais e ficam fora do runtime da `main`**; veja [Validação e evidências](#validação-e-evidências). |
 
 ---
@@ -455,7 +455,7 @@ Nexus Runtime Platform CLI
 | `nexus cluster` | Exibe o resumo do cluster | `http://127.0.0.1:8081/cluster` |
 
 ```powershell
-nexus version                                   # Nexus Runtime Platform v2700.0.0rc2
+nexus version                                   # Nexus Runtime Platform v2700.0.0
 nexus doctor                                    # local diagnostics
 nexus doctor --url http://127.0.0.1:8081/status # remote runtime diagnostics
 nexus doctor --json                             # JSON output (also: status, cluster, peers)
@@ -536,6 +536,7 @@ laboratórios experimentais e os registros históricos.
 | [Security Trust Boundary](docs/NEXUS_V2700_SECURITY_TRUST_BOUNDARY.md) | Fronteiras de segurança e de confiança |
 | [Série Multi-WAN 05](docs/NEXUS_V2700_MULTIWAN_05_SERIES_PT.md) | Relatório consolidado MW05E–MW05K-2 |
 | [Piloto físico MW05K-2](docs/NEXUS_V2700_MULTIWAN_05K2_PHYSICAL_PT.md) | Correlação por requisição de 20 requisições rejeitadas, Windows ↔ Motorola |
+| [Notas de release V2700.0.0](RELEASE_NOTES_v2700.0.0.md) | Versão final de referência, escopo operacional delimitado |
 | [Notas de release V2700 RC2](RELEASE_NOTES_v2700.0.0-rc2.md) | Registro da release candidate |
 
 **Roteiro de avaliação externa:**
