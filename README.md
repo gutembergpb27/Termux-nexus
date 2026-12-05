@@ -8,18 +8,27 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/gutembergpb27/Termux-nexus" alt="License"></a>
   <img src="https://img.shields.io/badge/python-3.14%20%7C%20CI-3776ab" alt="Python 3.14 in CI">
   <a href="https://github.com/gutembergpb27/Termux-nexus/actions/runs/45092228724"><img src="https://img.shields.io/badge/tests-1103%20passed%20%C2%B7%201%20xfailed%20%40%20d783a86-16a34a" alt="Tests: 1103 passed, 1 xfailed at d783a86"></a>
+  <a href="https://github.com/gutembergpb27/Termux-nexus/actions/workflows/consensus-lab.yml"><img src="https://github.com/gutembergpb27/Termux-nexus/actions/workflows/consensus-lab.yml/badge.svg" alt="consensus-lab"></a>
 </p>
 
 <p align="center">
   <a href="#overview">Overview</a> ·
   <a href="#status-at-a-glance">Status</a> ·
   <a href="#capabilities-and-limitations">Capabilities</a> ·
+  <a href="#multi-wan-physical-experiments">Multi-WAN</a> ·
   <a href="#architecture">Architecture</a> ·
   <a href="#milestone-timeline">Timeline</a> ·
   <a href="#validation-and-evidence">Evidence</a> ·
   <a href="#installation-usage-and-tests">Quick start</a> ·
   <a href="#documentation-and-next-objectives">Docs</a>
 </p>
+
+> [!IMPORTANT]
+> **Nexus Runtime Platform V2700.0.0 — Final Reference Release** · MIT License
+>
+> [Release v2700.0.0](https://github.com/gutembergpb27/Termux-nexus/releases/tag/v2700.0.0) · [Download the public package (.zip)](https://github.com/gutembergpb27/Termux-nexus/releases/download/v2700.0.0/Nexus-V2700.0.0-reference.zip) · [SHA-256 file](https://github.com/gutembergpb27/Termux-nexus/releases/download/v2700.0.0/Nexus-V2700.0.0-reference.sha256) · [Release notes](RELEASE_NOTES_v2700.0.0.md)
+>
+> Validated operational scope: the consensus-authorized execution reference implementation on **one Windows host, loopback only (127.0.0.1)**. Functional stability is demonstrated within that scope. **Not a production certification.**
 
 ---
 
@@ -37,6 +46,13 @@ to evidence.** It is developed **evidence-first**. A capability is described
 as implemented only when code, tests and recorded evidence support it, and
 every known gap is stated explicitly.
 
+Since **v2700.0.0** the repository holds two separate technology paths:
+
+| Path | What it is | Status |
+|---|---|---|
+| **Legacy runtime** | `NexusDistributedCore`, rendezvous hub, CLI, HTTP endpoints, hash-chained persistence and compute pipeline | **No consensus.** Fail-closed cluster mode (QS-C01, W08-B): distributed writes stay blocked in every mode. All restrictions below still apply |
+| **V2700.0.0 consensus reference implementation** | Consensus-authorized execution in `nexus/compute/` (`consensus_*`, `quorum_*`, `loopback_pilot`, `local_fenced_sink`) with tests in [`validation/consensus-lab`](validation/consensus-lab/README.md) | Majority consensus between 3 processes, leader election, quorum-certified Ed25519 grants, token fencing, protected execution, persistence and recovery, demonstrated on **one Windows host over loopback**. **Not wired into the legacy runtime** |
+
 ---
 
 <!-- NEXUS_R55_MILESTONE_BEGIN -->
@@ -52,22 +68,38 @@ The r10 implementation and raw evidence are **not included in this public reposi
 <!-- NEXUS_R55_MILESTONE_END -->
 ## Status at a glance
 
-State of `main` at `d783a86` (2026-11-23).
+State of `main` at `42fc04c` (2026-12-04, release `v2700.0.0`).
 
 | Area | Current state |
 |---|---|
 | Nature | Experimental research runtime. **Not production software.** |
-| Consensus | **None.** No election term, vote, leader fencing or majority commit. |
+| Consensus | **Legacy runtime: none.** No election term, vote, leader fencing or majority commit. **V2700.0.0 reference implementation:** majority consensus between 3 processes with election, quorum-certified grants and token fencing, demonstrated on one Windows host over loopback; not wired into the legacy runtime. |
 | Cluster mode | **Fail-closed by default** (W08-B, PR #104). Local writes require an explicit `NEXUS_CLUSTER_MODE=single`. Without a cluster mode, writes, peer sync and promotion are blocked. Distributed mode never writes, and an invalid configuration refuses to start. See the [migration guide](docs/NEXUS_V2700_W08B_CLUSTER_MODE_MIGRATION.md). |
-| CI on `main` | **1,103 passed, 1 xfailed** across three required checks ([run 45092228724](https://github.com/gutembergpb27/Termux-nexus/actions/runs/45092228724)). |
-| Releases | Final reference release [`v2700.0.0`](https://github.com/gutembergpb27/Termux-nexus/releases/tag/v2700.0.0), with a **limited operational scope**: one Windows host, loopback only. It closes the V2700 line (`rc1`, `rc2`) and adds the consensus-authorized execution path; see the [release notes](RELEASE_NOTES_v2700.0.0.md). Published evidence supports the documented contracts and scenarios; it is not a production-readiness certification. |
-| Cross-device labs | Multi-WAN experiments between Windows and Android are under way. They are **experimental and outside the runtime on `main`**; see [Validation and evidence](#validation-and-evidence). |
+| CI on `main` | At `42fc04c`: all **4 checks passed**. The three required checks report **1,103 passed, 1 xfailed** ([run 47462934364](https://github.com/gutembergpb27/Termux-nexus/actions/runs/47462934364)), the same counts as at `d783a86` on 2026-11-23 ([run 45092228724](https://github.com/gutembergpb27/Termux-nexus/actions/runs/45092228724)). `consensus-lab` reports **40 passed, 0 failed, 0 errors, 0 skipped** ([run 47462934394](https://github.com/gutembergpb27/Termux-nexus/actions/runs/47462934394)). |
+| Releases | Final reference release [`v2700.0.0`](https://github.com/gutembergpb27/Termux-nexus/releases/tag/v2700.0.0), with a **limited operational scope**: one Windows host, loopback only. It closes the V2700 line (`rc1`, `rc2`) and adds the consensus-authorized execution path; see the [release notes](RELEASE_NOTES_v2700.0.0.md). It is the GitHub "Latest" release; earlier releases are preserved. Published evidence supports the documented contracts and scenarios; it is not a production-readiness certification. |
+| Cross-device labs | Physical Multi-WAN experiments between Windows and Android are **experimental and outside the runtime on `main`**; see [Multi-WAN physical experiments](#multi-wan-physical-experiments). |
 
 ---
 
 ## Capabilities and limitations
 
-### ✅ Implemented on `main`
+### ✅ V2700.0.0 consensus reference implementation (separate from the legacy runtime)
+
+Demonstrated on 2026-12-04 on **one Windows host, loopback only** (Windows 11, Python 3.14.6, `cryptography` 51.0.0). Details: [release notes](RELEASE_NOTES_v2700.0.0.md) · [consensus lab](validation/consensus-lab/README.md).
+
+| Capability | Demonstrated behavior |
+|---|---|
+| Consensus between three processes | Three node processes, each with its own state, over loopback TCP. Raft-style engine with two commit-safety fixes |
+| Leader election | A leader is elected; after a hard kill of the leader and a restart of all nodes, a new term and leader follow |
+| Quorum authorization | An `EXECUTION_GRANT` is committed by majority before any execution is authorized |
+| Ed25519 signatures | Signed cluster manifest; commit certificates signed by the nodes and verified before adoption |
+| Operational fencing | A stale token is rejected after a newer grant (`FenceRejected`): the handler does not run and nothing is written |
+| Protected execution | A worker in its own process runs the task exactly once; effect and completion are written atomically under the certified token |
+| Persistence and recovery | Grant and completion survive restart; the unproven commit index is limited (fail-closed); a replay does not re-run the task |
+
+Limits of this path: single host, no channel encryption, the launcher holds all node keys, only the grant (not the task) is replicated, and the original engine path is fixed at `C:\Nexus-v31-auditoria`. It is **not** wired into the legacy runtime and is **not** a production certification.
+
+### ✅ Legacy runtime on `main`
 
 | Capability | Notes |
 |---|---|
@@ -88,14 +120,14 @@ State of `main` at `d783a86` (2026-11-23).
 | Distributed compute dispatcher / transport executor | Not wired to the live runtime |
 | In-memory cluster manager / replicator | `nexus/cluster/`, in-memory only |
 
-### ⛔ Not yet demonstrated
+### ⛔ Not yet demonstrated in the legacy runtime
 
 | Property | Status |
 |---|---|
-| Distributed consensus | Absent |
-| Persistent election term and vote | Absent |
-| Leader fencing | Absent |
-| Majority commit | Absent |
+| Distributed consensus | Absent in the legacy runtime. Demonstrated on loopback by the V2700.0.0 reference implementation, not wired in |
+| Persistent election term and vote | Absent in the legacy runtime. Present in the V2700.0.0 reference implementation |
+| Leader fencing | Absent in the legacy runtime. Token fencing demonstrated by the V2700.0.0 reference implementation |
+| Majority commit | Absent in the legacy runtime. Demonstrated by the V2700.0.0 reference implementation |
 | Partition safety | Not demonstrated |
 | Exactly-once execution | Not demonstrated |
 | Per-node cryptographic identity / TLS | Absent |
@@ -107,8 +139,10 @@ State of `main` at `d783a86` (2026-11-23).
 Details are in [PROJECT_STATE](docs/PROJECT_STATE.md) and the
 [W08-A consensus safety audit](docs/NEXUS_V2700_W08A_CONSENSUS_SAFETY_AUDIT.md).
 
-- **No distributed consensus.** There is no election term, vote, leader fencing
-  or majority commit.
+- **No distributed consensus in the legacy runtime.** There is no election
+  term, vote, leader fencing or majority commit in `NexusDistributedCore`. The
+  V2700.0.0 reference implementation is separate, runs on one host over
+  loopback, and is not wired into the runtime.
 - **Quorum is a hub-visible count.** Promotion counts the peers listed by the
   rendezvous hub's unauthenticated `GET /peers`. It is not a vote.
 - **Dual MASTER is possible** under an asymmetric partition, where all nodes
@@ -128,9 +162,34 @@ Details are in [PROJECT_STATE](docs/PROJECT_STATE.md) and the
 
 ---
 
+## Multi-WAN physical experiments
+
+Experimental cross-device laboratories on physical devices, run separately from the runtime on `main`:
+
+- **Links:** Starlink and fiber, **as declared by the operator** (not measured by the tooling).
+- **Devices:** a Windows computer and a **Motorola Edge 40 Neo** running Android/Termux.
+- **Transport:** TCP over **Tailscale**.
+
+| Highlight | Result | Evidence class |
+|---|---|---|
+| MW05E physical remote compute pilot | **66/66** completed-task identifiers correlated across Windows, the Android server and its journal | Client side independently re-verified; server and journal side operator-reported |
+| MW05F · MW05G · MW05J later audit | **65/65** retained output hashes recomputed and matched (the 66th output was not retained; it was reconstructed with a matching hash) | Operator-reported |
+| MW05K-2 physical pilot | **20/20** invalid requests individually correlated with server rejections; **no invalid task admitted or completed** | Verifier-reported; client side independently re-checked |
+
+Reports: [Multi-WAN 01–03](docs/NEXUS_V2700_MULTIWAN_01_03_EN.md) · [Multi-WAN 04C](docs/NEXUS_V2700_MULTIWAN_04C_EN.md) · [Multi-WAN 05E](docs/NEXUS_V2700_MULTIWAN_05E_EN.md) · [Multi-WAN 05 series](docs/NEXUS_V2700_MULTIWAN_05_SERIES_EN.md) · [MW05K-2 physical pilot](docs/NEXUS_V2700_MULTIWAN_05K2_PHYSICAL_EN.md).
+
+> [!IMPORTANT]
+> These experiments show authenticated cross-device communication, remote
+> compute correlation and rejection of invalid requests. They are **not**
+> validation of consensus between physical machines: the V2700.0.0 consensus
+> reference implementation was validated on a single Windows host over
+> loopback only.
+
+---
+
 ## Architecture
 
-The diagram shows the components on `main` and how they connect. Solid
+The first diagram shows the **legacy runtime** components on `main` and how they connect. Solid
 links are wired into the runtime. Dashed links are experimental components
 that exist in the repository but are **not** wired into the live runtime.
 
@@ -201,7 +260,7 @@ flowchart TB
     class HHUB,DISP,CMGR,HARN exp
 ```
 
-**How MASTER liveness and promotion work today, and why this is not consensus:**
+**How MASTER liveness and promotion work in the legacy runtime, and why this is not consensus:**
 
 ```mermaid
 flowchart TB
@@ -220,6 +279,34 @@ flowchart TB
 Hub advertisement is treated as discovery, not as proof of liveness. The
 "quorum" used for promotion is a count of peers in the hub's
 **unauthenticated** `GET /peers` response, not a vote.
+
+**V2700.0.0 consensus reference implementation** (separate path, one Windows host, loopback only, not wired into the legacy runtime):
+
+```mermaid
+flowchart LR
+    subgraph HOST["One Windows host · 127.0.0.1 only"]
+        A["Node NO-A · own process"]
+        B["Node NO-B · own process"]
+        C["Node NO-C · own process"]
+        G["EXECUTION_GRANT · majority commit · Ed25519 certificate"]
+        S["Fenced effects sink · SQLite · token check"]
+        W["Protected worker · own process"]
+    end
+    A <-->|"pairwise HMAC · loopback TCP"| B
+    B <-->|"pairwise HMAC"| C
+    A <-->|"pairwise HMAC"| C
+    A --> G
+    B --> G
+    C --> G
+    G -->|"certificate adopted → token"| S
+    W -->|"execute once · commit with token"| S
+    S -.->|"stale token → FenceRejected"| W
+
+    classDef core fill:#111827,stroke:#3B82F6,color:#E5E7EB
+    classDef gate fill:#0B1220,stroke:#22D3EE,color:#E5E7EB
+    class A,B,C,W core
+    class G,S gate
+```
 
 <p align="center"><img src="assets/brand/nexus-evidence-pipeline.svg" alt="Evidence pipeline: Vision → Engineering → Evidence" width="100%"></p>
 
@@ -240,7 +327,7 @@ Selected milestones from the repository tags and merged pull requests.
 | 2026-07-19 | `v2300.0.0a1` |
 | 2026-07-23 | `v2400.0.0` |
 | 2026-07-25 | `v2500.0.0-rc1` |
-| 2026-07-29 | `v2500.0.0-rc2` … `rc4`, `v2500.0.0` (current GitHub "Latest") |
+| 2026-07-29 | `v2500.0.0-rc2` … `rc4`, `v2500.0.0` (GitHub "Latest" until 2026-12-04) |
 | 2026-08-19 | `v2600.0.0-alpha.1` |
 | 2026-08-28 | `v2700.0.0-rc1` |
 | 2026-08-31 | `nirt-01-external-candidate` |
@@ -254,8 +341,10 @@ Selected milestones from the repository tags and merged pull requests.
 | 2026-11-05 | PR #106: W08-B follow-up documentation |
 | 2026-11-05 | PR #107: W11 hub fix, drains unread request bodies before closing rejected POSTs |
 | 2026-11-23 | PR #108: Multi-WAN 01–03 cross-device documentation |
+| 2026-12-04 | [PR #116](https://github.com/gutembergpb27/Termux-nexus/pull/116): V2700.0.0 consensus reference implementation and `consensus-lab` workflow |
+| 2026-12-04 | [`v2700.0.0`](https://github.com/gutembergpb27/Termux-nexus/releases/tag/v2700.0.0): **Final Reference Release** (GitHub "Latest") |
 
-PR #101 to #108 are on `main` and untagged. The Multi-WAN 04C/05E reports (PR #109, #110) are integrated together with this documentation refresh.
+Pull requests merged before PR #116, including #101 to #108 above, are part of the `v2700.0.0` tag.
 
 Release focus, as recorded in the original roadmap:
 
@@ -265,7 +354,8 @@ Release focus, as recorded in the original roadmap:
 - v2400: runtime integration and observability;
 - v2500 RC1: unified runtime and cluster architecture;
 - v2600 Alpha 1: compute lifecycle, durable state and startup recovery;
-- v2700 RC1: durable execution, coordination, readiness and transport hardening.
+- v2700 RC1: durable execution, coordination, readiness and transport hardening;
+- v2700.0.0: consensus-authorized execution reference implementation, single host, loopback only.
 
 ### Experimental milestones (laboratories, not on `main`'s runtime)
 
@@ -286,17 +376,24 @@ Evidence is grouped by how much it says about `main` today.
 
 ### 1 · Continuous integration on `main` (current)
 
-Workflow **"Nexus Runtime CI"** ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)),
-run [45092228724](https://github.com/gutembergpb27/Termux-nexus/actions/runs/45092228724)
-on `main` at commit `d783a86`: **success**. All three jobs are required
-checks in the `main-protection-v2700` ruleset.
+On the merge commit `42fc04c` of [PR #116](https://github.com/gutembergpb27/Termux-nexus/pull/116) (2026-12-04), all four checks
+passed, as they did on the PR head `4c63dac`. Workflow **"Nexus Runtime CI"**
+([`.github/workflows/ci.yml`](.github/workflows/ci.yml), [run 47462934364](https://github.com/gutembergpb27/Termux-nexus/actions/runs/47462934364));
+its three jobs are required checks in the `main-protection-v2700` ruleset.
+Workflow **`consensus-lab`** ([`.github/workflows/consensus-lab.yml`](.github/workflows/consensus-lab.yml),
+[run 47462934394](https://github.com/gutembergpb27/Termux-nexus/actions/runs/47462934394)) runs when the consensus code or its lab changes.
 
-| Required check | Result |
+| Check | Result at `42fc04c` |
 |---|---|
 | `test-and-build` (`tests/`) | 926 passed, 1 xfailed |
 | `W05/W06 S1-S5 harness tests` | 107 passed (90 + 17) |
 | `W07 experimental hub hardening tests` | 70 passed |
-| **Total** | **1,103 passed, 1 xfailed** |
+| `consensus-lab` (V2700.0.0 reference implementation) | **40 passed, 0 failed, 0 errors, 0 skipped** |
+| **Total** | **1,143 passed, 1 xfailed** |
+
+**Previous figure:** run [45092228724](https://github.com/gutembergpb27/Termux-nexus/actions/runs/45092228724)
+on `main` at `d783a86` (2026-11-23) reported **1,103 passed, 1 xfailed** across
+the three required checks, before `consensus-lab` existed.
 
 > [!NOTE]
 > CI runs only on `windows-latest` with Python 3.14. `pyproject.toml`
@@ -310,7 +407,18 @@ checks in the `main-protection-v2700` ruleset.
 repository regression suite with `810 passed, 1 xfailed`. The resilience
 evidence below is maintained separately from the regression count.
 
-### 2 · Recorded physical resilience evidence (pre-QS-C01)
+### 2 · V2700.0.0 consensus reference implementation (current)
+
+| Evidence | Result |
+|---|---|
+| Consensus integration tests (`consensus-lab`) | **40/40 passed**, 0 failed, 0 errors, 0 skipped, on PR #116 and on the merge commit |
+| Integrated flow A–H: startup, election, quorum grant, execution, confirmation, persistence, recovery, shutdown | PASS 7/7 in 3 runs on the laboratory Windows host, one of them from the relocated package |
+| Public package integrity | `MANIFEST.sha256`: **208/208** files verified; SHA-256 of the zip and manifest published with the [release](https://github.com/gutembergpb27/Termux-nexus/releases/tag/v2700.0.0) |
+
+Scope: one Windows host, loopback only. This is not evidence about physical
+networks or multiple machines.
+
+### 3 · Recorded physical resilience evidence (pre-QS-C01)
 
 V2700 includes a controlled three-node MASTER-loss statistical campaign
 (Axis 11). Its population contains **29 physical samples
@@ -345,7 +453,7 @@ Methodology and reproducibility:
 [Axis 10 Quorum Timing](docs/validation/NEXUS-V2700-AXIS-10-QUORUM-TIMING.md) ·
 [Windows + Android validation](docs/windows_android_validation.md).
 
-### 3 · Multi-WAN cross-device laboratories (experimental)
+### 4 · Multi-WAN cross-device laboratories (experimental)
 
 These experiments connect a Windows computer and an Android device over
 Tailscale, on links declared by the operator as fiber and Starlink. They use
@@ -426,8 +534,10 @@ nexus doctor
   servers bind `0.0.0.0`.
 - `NEXUS_SECRET_KEY` must be set for the runtime and kept private. It is a
   single shared secret for the whole cluster.
-- Do not run multi-node deployments expecting safe replicated writes. There is
-  no consensus, and distributed writes are blocked in every mode.
+- Do not run multi-node deployments expecting safe replicated writes. The
+  legacy runtime has no consensus, and distributed writes are blocked in every
+  mode. The V2700.0.0 reference implementation is single-host only and must
+  not be exposed to a network.
 - Without `NEXUS_CLUSTER_MODE` a node starts fail-closed: no writes, no peer
   sync, no promotion. Set `NEXUS_CLUSTER_MODE=single` only on a node that is
   truly alone, and read the [migration guide](docs/NEXUS_V2700_W08B_CLUSTER_MODE_MIGRATION.md) first.
@@ -498,6 +608,7 @@ nexus/                      # installable package (CLI entry: nexus = nexus.cli:
 ├── cluster/                # manager, orchestrator, replicator (in-memory, experimental)
 ├── compute/                # task queue/worker/completion, scheduler, dispatcher,
 │                           # transport executor, capabilities, retry, metrics, ...
+│                           # V2700.0.0: consensus_*, quorum_*, loopback_pilot, local_fenced_sink
 └── runtime/                # config, engine, state, events, health, readiness,
                             # diagnostics, cluster, logger, metrics, telemetry, tracing
 
@@ -508,7 +619,7 @@ nexus_rendezvous.py         # rendezvous hub (discovery)
 persistence.py              # hash-chained log and checkpoint
 web_panel.py                # runtime HTTP endpoints
 tests/                      # regression suite (test-and-build)
-validation/                 # S1–S5 harness, hub hardening and physical campaign evidence
+validation/                 # S1–S5 harness, hub hardening, consensus lab (V2700.0.0), physical campaign evidence
 docs/                       # technical documentation (index: docs/README.md)
 ```
 
@@ -531,9 +642,19 @@ laboratories and historical records.
 | [Multi-WAN 05 series](docs/NEXUS_V2700_MULTIWAN_05_SERIES_EN.md) | MW05E–MW05K-2 consolidated report |
 | [MW05K-2 physical pilot](docs/NEXUS_V2700_MULTIWAN_05K2_PHYSICAL_EN.md) | Per-request correlation of 20 rejected requests, Windows ↔ Motorola |
 | [V2700.0.0 Release Notes](RELEASE_NOTES_v2700.0.0.md) | Final reference release, limited operational scope |
+| [Consensus lab](validation/consensus-lab/README.md) | V2700.0.0 reference implementation: tests, original engine, how to run |
 | [V2700 RC2 Release Notes](RELEASE_NOTES_v2700.0.0-rc2.md) | Release-candidate record |
 
-**External evaluation path:**
+**Independent technical evaluation of V2700.0.0, in order:**
+
+1. [Release notes](RELEASE_NOTES_v2700.0.0.md) and the [GitHub release](https://github.com/gutembergpb27/Termux-nexus/releases/tag/v2700.0.0): scope, results and limits.
+2. Source code: [`nexus/compute/`](nexus/compute) (`consensus_*`, `quorum_*`, `loopback_pilot`, `local_fenced_sink`).
+3. [Consensus lab documentation](validation/consensus-lab/README.md): tests, original engine and installer.
+4. Functional package: [Nexus-V2700.0.0-reference.zip](https://github.com/gutembergpb27/Termux-nexus/releases/download/v2700.0.0/Nexus-V2700.0.0-reference.zip) with its [SHA-256 file](https://github.com/gutembergpb27/Termux-nexus/releases/download/v2700.0.0/Nexus-V2700.0.0-reference.sha256); `bin\executar.ps1` runs the A–H flow.
+5. Multi-WAN reports: [05 series](docs/NEXUS_V2700_MULTIWAN_05_SERIES_EN.md) and [MW05K-2 physical pilot](docs/NEXUS_V2700_MULTIWAN_05K2_PHYSICAL_EN.md).
+6. Tests and workflows: [`validation/consensus-lab/tests`](validation/consensus-lab/tests), [`consensus-lab.yml`](.github/workflows/consensus-lab.yml), [`ci.yml`](.github/workflows/ci.yml).
+
+**Legacy runtime and resilience evidence:**
 
 1. [Executive Technical Brief](docs/NEXUS_V2700_EXECUTIVE_TECHNICAL_BRIEF.md): architecture, capabilities, boundaries and evidence map. It was written before PR #101 and #104.
 2. [Resilience Case Study](docs/NEXUS_V2700_RESILIENCE_CASE_STUDY.md): controlled three-node MASTER-loss scenario.
@@ -544,8 +665,12 @@ laboratories and historical records.
 
 ### Roadmap
 
-W08-B sequence, in order, with no dates promised. **Distributed writes stay
-blocked until the corresponding invariants are demonstrated.**
+W08-B sequence for the **legacy runtime**, in order, with no dates promised.
+**Distributed writes stay blocked until the corresponding invariants are
+demonstrated in the runtime.** The V2700.0.0 reference implementation already
+demonstrates election terms, votes, majority commit, stale-token fencing and
+signed certificates on one host, outside the runtime; integrating it into the
+runtime is not scheduled.
 
 - [x] Explicit fail-closed cluster mode (`NEXUS_CLUSTER_MODE=single|distributed`), PR #104
 - [ ] Log persistence without history loss
@@ -584,7 +709,8 @@ production-readiness criteria.
 ## Contributing
 
 Issues and pull requests are welcome through GitHub. Changes to `main` go
-through pull requests, and the three CI checks above must pass.
+through pull requests, and the three required CI checks above must pass.
+Changes to the consensus reference implementation also run `consensus-lab`.
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
