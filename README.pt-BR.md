@@ -79,6 +79,7 @@ Estado da `main` em `42fc04c` (04/12/2026, release `v2700.0.0`).
 | Modo de cluster | **Fail-closed por padrão** (W08-B, PR #104). Escritas locais exigem `NEXUS_CLUSTER_MODE=single` explícito. Sem modo de cluster, escritas, sincronização entre nós e promoção ficam bloqueadas. O modo distribuído nunca escreve, e uma configuração inválida impede a inicialização. Veja o [guia de migração](docs/NEXUS_V2700_W08B_CLUSTER_MODE_MIGRATION.md). |
 | CI na `main` | Em `42fc04c`: **4 checks aprovados**. Os três checks obrigatórios registram **1.103 aprovados, 1 xfailed** ([execução 47462934364](https://github.com/gutembergpb27/Termux-nexus/actions/runs/47462934364)), as mesmas contagens de `d783a86` em 23/11/2026 ([execução 45092228724](https://github.com/gutembergpb27/Termux-nexus/actions/runs/45092228724)). O `consensus-lab` registra **40 aprovados, 0 falhas, 0 erros, 0 ignorados** ([execução 47462934394](https://github.com/gutembergpb27/Termux-nexus/actions/runs/47462934394)). |
 | Releases | Versão final de referência [`v2700.0.0`](https://github.com/gutembergpb27/Termux-nexus/releases/tag/v2700.0.0), com **escopo operacional delimitado**: um host Windows, somente loopback. Encerra a linha V2700 (`rc1`, `rc2`) e acrescenta o caminho de execução autorizado por consenso; veja as [notas de release](RELEASE_NOTES_v2700.0.0.md). É a release "Latest" do GitHub; as releases anteriores foram preservadas. As evidências publicadas sustentam os contratos e cenários documentados; não constituem certificação de prontidão para produção. |
+| Pré-release experimental | `v2800.0.0-alpha.1`: laboratório MW06 Adaptive Multi-WAN, fora do runtime; ver as [notas de release](RELEASE_NOTES_v2800.0.0-alpha.1.md). É uma **pré-release** e não substitui a `v2700.0.0` como "Latest". |
 | Laboratórios entre dispositivos | Os experimentos físicos Multi-WAN entre Windows e Android são **experimentais e ficam fora do runtime da `main`**; veja [Experimentos físicos Multi-WAN](#experimentos-físicos-multi-wan). |
 
 ---
@@ -179,8 +180,9 @@ Laboratórios experimentais entre dispositivos físicos, executados separadament
 | Piloto físico de computação remota MW05E | **66/66** identificadores de tarefas concluídas correlacionados entre o Windows, o servidor Android e seu journal | Lado cliente reverificado de forma independente; lado do servidor e do journal reportado pelo operador |
 | Auditoria posterior MW05F · MW05G · MW05J | **65/65** hashes de saídas retidas recalculados e coincidentes (a 66ª saída não foi retida; foi reconstruída com hash coincidente) | Reportado pelo operador |
 | Piloto físico MW05K-2 | **20/20** requisições inválidas correlacionadas individualmente com rejeições do servidor; **nenhuma tarefa inválida admitida ou concluída** | Reportado pelo verificador; lado cliente reconferido de forma independente |
+| MW06 Adaptive Multi-WAN (fibra ↔ Starlink, cortes reais) | P4 complementar, 2 cortes observados: adaptativo **42/42** × baseline 20/42; tarefas sobrepostas ao apagão **19/19** × 2/24; 0 duplicidades. Comparação formal da Fase 2 **inconclusiva** (cortes não observados) | Verificado no celular e reverificado de forma independente no Windows; uma execução por fase |
 
-Relatórios: [Multi-WAN 01–03](docs/NEXUS_V2700_MULTIWAN_01_03_PT.md) · [Multi-WAN 04C](docs/NEXUS_V2700_MULTIWAN_04C_PT.md) · [Multi-WAN 05E](docs/NEXUS_V2700_MULTIWAN_05E_PT.md) · [Série Multi-WAN 05](docs/NEXUS_V2700_MULTIWAN_05_SERIES_PT.md) · [Piloto físico MW05K-2](docs/NEXUS_V2700_MULTIWAN_05K2_PHYSICAL_PT.md).
+Relatórios: [Multi-WAN 01–03](docs/NEXUS_V2700_MULTIWAN_01_03_PT.md) · [Multi-WAN 04C](docs/NEXUS_V2700_MULTIWAN_04C_PT.md) · [Multi-WAN 05E](docs/NEXUS_V2700_MULTIWAN_05E_PT.md) · [Série Multi-WAN 05](docs/NEXUS_V2700_MULTIWAN_05_SERIES_PT.md) · [Piloto físico MW05K-2](docs/NEXUS_V2700_MULTIWAN_05K2_PHYSICAL_PT.md) · [MW06 Adaptive Multi-WAN](docs/NEXUS_V2800_MW06_ADAPTIVE_MULTIWAN_PT.md).
 
 > [!IMPORTANT]
 > Estes experimentos mostram comunicação autenticada entre dispositivos,
@@ -372,6 +374,7 @@ Foco das versões, conforme registrado no roadmap original:
 | 2026-11-23 | MW05F, MW05G, MW05J: auditoria privada das evidências | [Relatório consolidado](docs/NEXUS_V2700_MULTIWAN_05_SERIES_PT.md) |
 | 2026-11-23 | MW05K-2: controles negativos locais com transporte simulado | [Relatório consolidado](docs/NEXUS_V2700_MULTIWAN_05_SERIES_PT.md) |
 | 2026-11-23 | MW05K-2: piloto físico Windows–Motorola dos controles negativos | Executado; aprovado dentro dos limites experimentais definidos ([PT](docs/NEXUS_V2700_MULTIWAN_05K2_PHYSICAL_PT.md) · [EN](docs/NEXUS_V2700_MULTIWAN_05K2_PHYSICAL_EN.md)) |
+| 2026-12-12 | MW06: camada cliente Adaptive Multi-WAN, validação física fibra ↔ Starlink com cortes reais | Fase 1 aprovada; Fase 2 inconclusiva (preservada); P4 complementar aprovada ([PT](docs/NEXUS_V2800_MW06_ADAPTIVE_MULTIWAN_PT.md) · [EN](docs/NEXUS_V2800_MW06_ADAPTIVE_MULTIWAN_EN.md)); pré-release `v2800.0.0-alpha.1` |
 
 ---
 
@@ -473,6 +476,7 @@ runtime distribuído e não exercitam escritas distribuídas.
 | MW05F · MW05G · MW05J | 65/65 hashes de saídas retidas recalculados; 55 saídas `echo` vinculadas às entradas; 5/5 produtos matriciais e 5/5 somas recalculados; 1 saída não retida reconstruída; 20 rejeições históricas de autenticação | Reportado pelo operador | [Relatório da série](docs/NEXUS_V2700_MULTIWAN_05_SERIES_PT.md) |
 | MW05K-2 | 20/20 controles negativos locais aprovados; 0 chamadas ao executor observadas | Reportado pelo operador, **local, transporte simulado** | [Relatório da série](docs/NEXUS_V2700_MULTIWAN_05_SERIES_PT.md) |
 | Piloto físico MW05K-2 | 20/20 requisições inválidas (10 assinaturas inválidas, 5 replays, 5 expiradas) associadas uma a uma a rejeições do servidor; 0 respostas; 0 tarefas negativas submetidas ou concluídas | Reportado pelo verificador; lado cliente reconferido de forma independente. Executado e aprovado **dentro dos limites experimentais definidos** | [PT](docs/NEXUS_V2700_MULTIWAN_05K2_PHYSICAL_PT.md) · [EN](docs/NEXUS_V2700_MULTIWAN_05K2_PHYSICAL_EN.md) |
+| MW06 Adaptive Multi-WAN | Testes unitários 76/76; emulação r4: intenções com resultado final 71/71 × 46/71 (confirmadas 70 × 45); físico: Fase 1 10/10 + 10/10, Fase 2 54/54 × 41/54 (inconclusiva: cortes não observados), P4 complementar 42/42 × 20/42 com `comparable: true`; 0 duplicidades; 2/2 intenções reconciliadas após encerramento abrupto do cliente | Verificado no celular e reverificado de forma independente no Windows; pacote de evidências selado com manifesto SHA-256; uma execução por fase, apagões desiguais | [PT](docs/NEXUS_V2800_MW06_ADAPTIVE_MULTIWAN_PT.md) · [EN](docs/NEXUS_V2800_MW06_ADAPTIVE_MULTIWAN_EN.md) · [laboratório](validation/multiwan-mw06/README.pt-BR.md) |
 
 > [!IMPORTANT]
 > Os resultados Multi-WAN mostram comunicação, autenticação e correlação de
@@ -647,6 +651,7 @@ laboratórios experimentais e os registros históricos.
 | [Security Trust Boundary](docs/NEXUS_V2700_SECURITY_TRUST_BOUNDARY.md) | Fronteiras de segurança e de confiança |
 | [Série Multi-WAN 05](docs/NEXUS_V2700_MULTIWAN_05_SERIES_PT.md) | Relatório consolidado MW05E–MW05K-2 |
 | [Piloto físico MW05K-2](docs/NEXUS_V2700_MULTIWAN_05K2_PHYSICAL_PT.md) | Correlação por requisição de 20 requisições rejeitadas, Windows ↔ Motorola |
+| [MW06 Adaptive Multi-WAN](docs/NEXUS_V2800_MW06_ADAPTIVE_MULTIWAN_PT.md) | Camada cliente adaptativa sob cortes reais fibra ↔ Starlink; [código e testes do laboratório](validation/multiwan-mw06/README.pt-BR.md); [notas de release](RELEASE_NOTES_v2800.0.0-alpha.1.md) |
 | [Notas de release V2700.0.0](RELEASE_NOTES_v2700.0.0.md) | Versão final de referência, escopo operacional delimitado |
 | [Laboratório de consenso](validation/consensus-lab/README.md) | Implementação de referência V2700.0.0: testes, motor original, como executar |
 | [Notas de release V2700 RC2](RELEASE_NOTES_v2700.0.0-rc2.md) | Registro da release candidate |
@@ -692,6 +697,8 @@ do runtime; sua integração ao runtime não tem cronograma.
 Laboratório Multi-WAN:
 
 - [x] Piloto físico Windows–Motorola dos controles negativos do MW05K-2 ([relatório](docs/NEXUS_V2700_MULTIWAN_05K2_PHYSICAL_PT.md))
+- [x] MW06 Adaptive Multi-WAN: timeout adaptativo, ledger de intenções e reconciliação sob cortes reais fibra ↔ Starlink ([relatório](docs/NEXUS_V2800_MW06_ADAPTIVE_MULTIWAN_PT.md))
+- [ ] Repetir os experimentos de corte da MW06 para obter estatística e adicionar fencing de retry no servidor
 - [ ] Identificadores por requisição nos registros de rejeição do servidor, para correlacionar um a um os controles negativos (por enquanto, apenas como hash de rastro pré-autenticação na cópia isolada do laboratório MW05K-2)
 - [ ] Resumos de auditoria publicáveis, com lista de hashes, para que os números reportados pelo operador possam ser verificados de forma independente
 

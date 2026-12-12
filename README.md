@@ -77,6 +77,7 @@ State of `main` at `42fc04c` (2026-12-04, release `v2700.0.0`).
 | Cluster mode | **Fail-closed by default** (W08-B, PR #104). Local writes require an explicit `NEXUS_CLUSTER_MODE=single`. Without a cluster mode, writes, peer sync and promotion are blocked. Distributed mode never writes, and an invalid configuration refuses to start. See the [migration guide](docs/NEXUS_V2700_W08B_CLUSTER_MODE_MIGRATION.md). |
 | CI on `main` | At `42fc04c`: all **4 checks passed**. The three required checks report **1,103 passed, 1 xfailed** ([run 47462934364](https://github.com/gutembergpb27/Termux-nexus/actions/runs/47462934364)), the same counts as at `d783a86` on 2026-11-23 ([run 45092228724](https://github.com/gutembergpb27/Termux-nexus/actions/runs/45092228724)). `consensus-lab` reports **40 passed, 0 failed, 0 errors, 0 skipped** ([run 47462934394](https://github.com/gutembergpb27/Termux-nexus/actions/runs/47462934394)). |
 | Releases | Final reference release [`v2700.0.0`](https://github.com/gutembergpb27/Termux-nexus/releases/tag/v2700.0.0), with a **limited operational scope**: one Windows host, loopback only. It closes the V2700 line (`rc1`, `rc2`) and adds the consensus-authorized execution path; see the [release notes](RELEASE_NOTES_v2700.0.0.md). It is the GitHub "Latest" release; earlier releases are preserved. Published evidence supports the documented contracts and scenarios; it is not a production-readiness certification. |
+| Experimental pre-release | `v2800.0.0-alpha.1`: MW06 Adaptive Multi-WAN laboratory, outside the runtime; see the [release notes](RELEASE_NOTES_v2800.0.0-alpha.1.md). It is a **pre-release** and does not replace `v2700.0.0` as "Latest". |
 | Cross-device labs | Physical Multi-WAN experiments between Windows and Android are **experimental and outside the runtime on `main`**; see [Multi-WAN physical experiments](#multi-wan-physical-experiments). |
 
 ---
@@ -175,8 +176,9 @@ Experimental cross-device laboratories on physical devices, run separately from 
 | MW05E physical remote compute pilot | **66/66** completed-task identifiers correlated across Windows, the Android server and its journal | Client side independently re-verified; server and journal side operator-reported |
 | MW05F · MW05G · MW05J later audit | **65/65** retained output hashes recomputed and matched (the 66th output was not retained; it was reconstructed with a matching hash) | Operator-reported |
 | MW05K-2 physical pilot | **20/20** invalid requests individually correlated with server rejections; **no invalid task admitted or completed** | Verifier-reported; client side independently re-checked |
+| MW06 Adaptive Multi-WAN (fiber ↔ Starlink, real cuts) | Complementary P4, 2 cuts observed: adaptive **42/42** vs baseline 20/42; tasks overlapping the outage **19/19** vs 2/24; 0 duplicates. Phase 2 formal comparison **inconclusive** (cuts not observed) | Verified on the phone and re-verified independently on Windows; one execution per phase |
 
-Reports: [Multi-WAN 01–03](docs/NEXUS_V2700_MULTIWAN_01_03_EN.md) · [Multi-WAN 04C](docs/NEXUS_V2700_MULTIWAN_04C_EN.md) · [Multi-WAN 05E](docs/NEXUS_V2700_MULTIWAN_05E_EN.md) · [Multi-WAN 05 series](docs/NEXUS_V2700_MULTIWAN_05_SERIES_EN.md) · [MW05K-2 physical pilot](docs/NEXUS_V2700_MULTIWAN_05K2_PHYSICAL_EN.md).
+Reports: [Multi-WAN 01–03](docs/NEXUS_V2700_MULTIWAN_01_03_EN.md) · [Multi-WAN 04C](docs/NEXUS_V2700_MULTIWAN_04C_EN.md) · [Multi-WAN 05E](docs/NEXUS_V2700_MULTIWAN_05E_EN.md) · [Multi-WAN 05 series](docs/NEXUS_V2700_MULTIWAN_05_SERIES_EN.md) · [MW05K-2 physical pilot](docs/NEXUS_V2700_MULTIWAN_05K2_PHYSICAL_EN.md) · [MW06 Adaptive Multi-WAN](docs/NEXUS_V2800_MW06_ADAPTIVE_MULTIWAN_EN.md).
 
 > [!IMPORTANT]
 > These experiments show authenticated cross-device communication, remote
@@ -367,6 +369,7 @@ Release focus, as recorded in the original roadmap:
 | 2026-11-23 | MW05F, MW05G, MW05J: private evidence audit | [Consolidated report](docs/NEXUS_V2700_MULTIWAN_05_SERIES_EN.md) |
 | 2026-11-23 | MW05K-2: local negative controls with simulated transport | [Consolidated report](docs/NEXUS_V2700_MULTIWAN_05_SERIES_EN.md) |
 | 2026-11-23 | MW05K-2: physical Windows–Motorola pilot of the negative controls | Executed; passed within the defined experimental limits ([EN](docs/NEXUS_V2700_MULTIWAN_05K2_PHYSICAL_EN.md) · [PT](docs/NEXUS_V2700_MULTIWAN_05K2_PHYSICAL_PT.md)) |
+| 2026-12-12 | MW06: Adaptive Multi-WAN client layer, physical fiber ↔ Starlink validation with real cuts | Phase 1 passed; Phase 2 inconclusive (preserved); complementary P4 passed ([EN](docs/NEXUS_V2800_MW06_ADAPTIVE_MULTIWAN_EN.md) · [PT](docs/NEXUS_V2800_MW06_ADAPTIVE_MULTIWAN_PT.md)); pre-release `v2800.0.0-alpha.1` |
 
 ---
 
@@ -468,6 +471,7 @@ runtime and do not exercise distributed writes.
 | MW05F · MW05G · MW05J | 65/65 retained output hashes recomputed; 55 `echo` outputs bound to inputs; 5/5 matrix products and 5/5 sums recomputed; 1 non-retained output reconstructed; 20 historical authentication rejections | Operator-reported | [Series report](docs/NEXUS_V2700_MULTIWAN_05_SERIES_EN.md) |
 | MW05K-2 | 20/20 local negative controls passed; 0 executor calls observed | Operator-reported, **local, simulated transport** | [Series report](docs/NEXUS_V2700_MULTIWAN_05_SERIES_EN.md) |
 | MW05K-2 physical pilot | 20/20 invalid requests (10 invalid signature, 5 replay, 5 expired) each matched one-to-one to a server rejection; 0 responses; 0 negative tasks submitted or completed | Verifier-reported; client side independently re-checked. Executed and passed **within the defined experimental limits** | [EN](docs/NEXUS_V2700_MULTIWAN_05K2_PHYSICAL_EN.md) · [PT](docs/NEXUS_V2700_MULTIWAN_05K2_PHYSICAL_PT.md) |
+| MW06 Adaptive Multi-WAN | Unit tests 76/76; emulation r4: intents with a final result 71/71 vs 46/71 (confirmed 70 vs 45); physical: Phase 1 10/10 + 10/10, Phase 2 54/54 vs 41/54 (inconclusive: cuts not observed), complementary P4 42/42 vs 20/42 with `comparable: true`; 0 duplicates; 2/2 intents reconciled after an abrupt client termination | Verified on the phone and re-verified independently on Windows; sealed evidence package with SHA-256 manifest; one execution per phase, unequal outages | [EN](docs/NEXUS_V2800_MW06_ADAPTIVE_MULTIWAN_EN.md) · [PT](docs/NEXUS_V2800_MW06_ADAPTIVE_MULTIWAN_PT.md) · [lab](validation/multiwan-mw06/README.md) |
 
 > [!IMPORTANT]
 > The Multi-WAN results show experimental cross-device communication,
@@ -641,6 +645,7 @@ laboratories and historical records.
 | [Security Trust Boundary](docs/NEXUS_V2700_SECURITY_TRUST_BOUNDARY.md) | Security and trust boundaries |
 | [Multi-WAN 05 series](docs/NEXUS_V2700_MULTIWAN_05_SERIES_EN.md) | MW05E–MW05K-2 consolidated report |
 | [MW05K-2 physical pilot](docs/NEXUS_V2700_MULTIWAN_05K2_PHYSICAL_EN.md) | Per-request correlation of 20 rejected requests, Windows ↔ Motorola |
+| [MW06 Adaptive Multi-WAN](docs/NEXUS_V2800_MW06_ADAPTIVE_MULTIWAN_EN.md) | Adaptive client layer across real fiber ↔ Starlink cuts; [lab code and tests](validation/multiwan-mw06/README.md); [release notes](RELEASE_NOTES_v2800.0.0-alpha.1.md) |
 | [V2700.0.0 Release Notes](RELEASE_NOTES_v2700.0.0.md) | Final reference release, limited operational scope |
 | [Consensus lab](validation/consensus-lab/README.md) | V2700.0.0 reference implementation: tests, original engine, how to run |
 | [V2700 RC2 Release Notes](RELEASE_NOTES_v2700.0.0-rc2.md) | Release-candidate record |
@@ -686,6 +691,8 @@ runtime is not scheduled.
 Multi-WAN laboratory:
 
 - [x] Physical Windows–Motorola pilot of the MW05K-2 negative controls ([report](docs/NEXUS_V2700_MULTIWAN_05K2_PHYSICAL_EN.md))
+- [x] MW06 Adaptive Multi-WAN: adaptive timeout, intent ledger and reconciliation across real fiber ↔ Starlink cuts ([report](docs/NEXUS_V2800_MW06_ADAPTIVE_MULTIWAN_EN.md))
+- [ ] Repeat the MW06 cut experiments to obtain statistics, and add server-side retry fencing
 - [ ] Per-request identifiers in server rejection records, for one-to-one negative-control correlation (so far only as a pre-authentication trace hash in the isolated MW05K-2 lab copy)
 - [ ] Publishable, hash-listed audit summaries so that operator-reported figures can be checked independently
 

@@ -1,0 +1,1 @@
+cd ~/mw06 && P="$(find -L ~/storage/downloads -maxdepth 2 -name 'mw06-phone-run*.sh' -printf '%T@ %p\n' 2>/dev/null | sort -rn | head -1 | cut -d' ' -f2-)" && cp "$P" mw06-phone-run.sh && echo "b304656afca43d67a478ae873034b15693de1f80b97c9d911c1e6033e3be99f7  mw06-phone-run.sh" | sha256sum -c && bash mw06-phone-run.sh
