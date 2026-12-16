@@ -16,6 +16,7 @@
   <a href="#status-at-a-glance">Status</a> ·
   <a href="#capabilities-and-limitations">Capabilities</a> ·
   <a href="#multi-wan-physical-experiments">Multi-WAN</a> ·
+  <a href="#m07-physical-closed-mesh">M07</a> ·
   <a href="#architecture">Architecture</a> ·
   <a href="#milestone-timeline">Timeline</a> ·
   <a href="#validation-and-evidence">Evidence</a> ·
@@ -79,6 +80,7 @@ State of `main` at `42fc04c` (2026-12-04, release `v2700.0.0`).
 | Releases | Final reference release [`v2700.0.0`](https://github.com/gutembergpb27/Termux-nexus/releases/tag/v2700.0.0), with a **limited operational scope**: one Windows host, loopback only. It closes the V2700 line (`rc1`, `rc2`) and adds the consensus-authorized execution path; see the [release notes](RELEASE_NOTES_v2700.0.0.md). It is the GitHub "Latest" release; earlier releases are preserved. Published evidence supports the documented contracts and scenarios; it is not a production-readiness certification. |
 | Experimental pre-release | `v2800.0.0-alpha.1`: MW06 Adaptive Multi-WAN laboratory, outside the runtime; see the [release notes](RELEASE_NOTES_v2800.0.0-alpha.1.md). It is a **pre-release** and does not replace `v2700.0.0` as "Latest". |
 | Cross-device labs | Physical Multi-WAN experiments between Windows and Android are **experimental and outside the runtime on `main`**; see [Multi-WAN physical experiments](#multi-wan-physical-experiments). |
+| M07 closed mesh (separate lab) | Physical pilot on two devices, three consensus members: **10/10** acceptance criteria reported by the laboratory verifier. [M07 report](docs/NEXUS_V2800_M07_CLOSED_MESH_EN.md). Not a new runtime release. |
 
 ---
 
@@ -184,8 +186,30 @@ Reports: [Multi-WAN 01–03](docs/NEXUS_V2700_MULTIWAN_01_03_EN.md) · [Multi-WA
 > These experiments show authenticated cross-device communication, remote
 > compute correlation and rejection of invalid requests. They are **not**
 > validation of consensus between physical machines: the V2700.0.0 consensus
-> reference implementation was validated on a single Windows host over
-> loopback only.
+> reference release was validated on a single Windows host over loopback.
+> M07 below is a separate closed-mesh laboratory, not part of MW06.
+
+---
+
+## M07 physical closed mesh
+
+**2026-12-16 — experimental milestone (separate laboratory).** Three consensus
+members on two physical devices (Windows and Android), private encrypted
+transport over a fiber ↔ Starlink topology declared by the operator.
+
+- Original laboratory verifier: **10/10 physical acceptance criteria**.
+- Four synthetic tasks executed on Android; four signed results; no duplicate effects.
+- Controlled physical cut, refusal of a new permit without majority, recovery and reconciliation.
+- Six distinct certificates (eight verification operations); private dossier signed by the author.
+
+The majority is concentrated on the Windows device. This is not three
+independent failure domains, automatic provider failover, universal
+exactly-once execution or a production certification. The public reference
+release and MW06 pre-release are unchanged. Raw evidence remains under
+controlled custody; figures are from the signed dossier, not new CI runs.
+
+[Technical summary (EN)](docs/NEXUS_V2800_M07_CLOSED_MESH_EN.md) ·
+[Português](docs/NEXUS_V2800_M07_MALHA_FECHADA_PT.md).
 
 ---
 
@@ -370,6 +394,7 @@ Release focus, as recorded in the original roadmap:
 | 2026-11-23 | MW05K-2: local negative controls with simulated transport | [Consolidated report](docs/NEXUS_V2700_MULTIWAN_05_SERIES_EN.md) |
 | 2026-11-23 | MW05K-2: physical Windows–Motorola pilot of the negative controls | Executed; passed within the defined experimental limits ([EN](docs/NEXUS_V2700_MULTIWAN_05K2_PHYSICAL_EN.md) · [PT](docs/NEXUS_V2700_MULTIWAN_05K2_PHYSICAL_PT.md)) |
 | 2026-12-12 | MW06: Adaptive Multi-WAN client layer, physical fiber ↔ Starlink validation with real cuts | Phase 1 passed; Phase 2 inconclusive (preserved); complementary P4 passed ([EN](docs/NEXUS_V2800_MW06_ADAPTIVE_MULTIWAN_EN.md) · [PT](docs/NEXUS_V2800_MW06_ADAPTIVE_MULTIWAN_PT.md)); pre-release `v2800.0.0-alpha.1` |
+| 2026-12-16 | M07: physical closed mesh, Windows ↔ Android | 10/10 physical criteria reported; separate lab ([EN](docs/NEXUS_V2800_M07_CLOSED_MESH_EN.md) · [PT](docs/NEXUS_V2800_M07_MALHA_FECHADA_PT.md)) |
 
 ---
 
